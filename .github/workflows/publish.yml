@@ -1,0 +1,23 @@
+# Publishes the files of a draft release as a new release.
+name: publish
+on:
+  workflow_dispatch:
+    inputs:
+      draft: {description: Tag of the draft holding the files, required: true}
+      tag: {description: Tag of the public release, required: true}
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DRAFT: ${{ inputs.draft }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - run: |
+          mkdir files && gh release download "$DRAFT" -D files
+          gh release view "$DRAFT" --json body --jq .body > notes.md
+          (cd files && sha256sum *.zip)
+          gh release create "$TAG" files/*.zip --target main --title "Flickball test build $TAG" --notes-file notes.md
