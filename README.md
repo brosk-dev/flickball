@@ -21,7 +21,9 @@ You see these warnings because the test builds aren't signed yet.
 
 ## Before you play online
 
-This is an early test. The connection to the game server isn't encrypted, so don't type anything private, including in your player name. Progress may be wiped.
+This is an early test, and progress may be wiped. Other players see your player name, so don't put anything private in it.
+
+Only the newest build can play online. If yours can't connect, download it again.
 
 ## Find players and tell us what broke
 
